@@ -14,7 +14,7 @@ import '../../screens/student/student_dashboard_screen.dart';
 import '../../screens/syllabus/syllabus_screen.dart';
 import '../../screens/timetable/timetable_screen.dart';
 
-/// Central GoRouter configuration for SDTn-X.
+/// Central GoRouter configuration for SDTn-X Student & Campus Portal.
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
   routes: [
@@ -23,6 +23,8 @@ final GoRouter appRouter = GoRouter(
     GoRoute(path: '/student', builder: (_, __) => const StudentDashboardScreen()),
     GoRoute(path: '/faculty', builder: (_, __) => const FacultyDashboardScreen()),
     GoRoute(path: '/admin', builder: (_, __) => const AdminDashboardScreen()),
+    GoRoute(path: '/principal', builder: (_, __) => const AdminDashboardScreen()),
+    GoRoute(path: '/chairman', builder: (_, __) => const AdminDashboardScreen()),
     GoRoute(path: '/profile', builder: (_, __) => const ProfileScreen()),
     GoRoute(path: '/settings', builder: (_, __) => const SettingsScreen()),
     GoRoute(path: '/attendance', builder: (_, __) => const AttendanceScreen()),

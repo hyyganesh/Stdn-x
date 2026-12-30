@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     ALLOWED_COLLEGE_DOMAIN: str = "sdtnx.edu"
+    ADDITIONAL_ALLOWED_DOMAINS: List[str] = ["sdtnx.com", "sdtnx.edu"]
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = 120
 
     DATABASE_URL: str = (

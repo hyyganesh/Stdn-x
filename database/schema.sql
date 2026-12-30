@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(255) NOT NULL UNIQUE,
     college_id VARCHAR(64) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
-    role VARCHAR(20) NOT NULL CHECK (role IN ('student', 'faculty', 'admin')),
+    role VARCHAR(20) NOT NULL CHECK (role IN ('student', 'faculty', 'admin', 'principal', 'chairman')),
     full_name VARCHAR(150) NOT NULL,
     phone VARCHAR(30),
     avatar_url TEXT,

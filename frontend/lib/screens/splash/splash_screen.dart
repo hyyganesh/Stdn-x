@@ -1,23 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme.dart';
+import '../../providers/auth_provider.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(milliseconds: 1200), () {
-      if (mounted) context.go('/login');
-    });
+    _bootstrap();
+  }
+
+  Future<void> _bootstrap() async {
+    await ref.read(authProvider.notifier).restoreSession();
+    await Future.delayed(const Duration(milliseconds: 900));
+    if (!mounted) return;
+
+    final auth = ref.read(authProvider);
+    if (auth.isAuthenticated) {
+      context.go('/${auth.user!.role}');
+    } else {
+      context.go('/login');
+    }
   }
 
   @override

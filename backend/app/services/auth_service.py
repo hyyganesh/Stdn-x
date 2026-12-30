@@ -15,11 +15,15 @@ def register_college_user(db: Session, payload: RegisterRequest) -> User:
     """Register a college-domain user pending admin approval."""
     settings = get_settings()
     email_lower = payload.email.lower().strip()
-    expected_suffix = f"@{settings.ALLOWED_COLLEGE_DOMAIN.lower()}"
-    if not email_lower.endswith(expected_suffix):
+    allowed_domains = {
+        d.lower().lstrip("@")
+        for d in [settings.ALLOWED_COLLEGE_DOMAIN, *settings.ADDITIONAL_ALLOWED_DOMAINS]
+    }
+    domain = email_lower.split("@")[-1] if "@" in email_lower else ""
+    if domain not in allowed_domains:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail=f"Registration restricted to {settings.ALLOWED_COLLEGE_DOMAIN} accounts.",
+            detail=f"Registration restricted to {', '.join(sorted(allowed_domains))} accounts.",
         )
 
     existing = db.scalar(

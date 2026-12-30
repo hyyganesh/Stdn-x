@@ -7,7 +7,7 @@ import 'package:sdtnx_app/widgets/glass_attendance_card.dart';
 import 'package:sdtnx_app/widgets/glass_navigation_bar.dart';
 
 void main() {
-  testWidgets('LoginScreen renders Liquid Glass role selector and sign in button',
+  testWidgets('LoginScreen renders demo quick-fill chips and sign in button',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const ProviderScope(
@@ -16,9 +16,9 @@ void main() {
     );
 
     expect(find.text('Campus Portal Sign In'), findsOneWidget);
-    expect(find.text('Student'), findsOneWidget);
-    expect(find.text('Faculty'), findsOneWidget);
-    expect(find.text('Admin'), findsOneWidget);
+    expect(find.text('STUDENT'), findsOneWidget);
+    expect(find.text('PRINCIPAL'), findsOneWidget);
+    expect(find.text('CHAIRMAN'), findsOneWidget);
     expect(find.text('Sign In as STUDENT'), findsOneWidget);
   });
 
