@@ -56,8 +56,6 @@ class ErpAuthService {
         'Demo Chairman', 'chairman'),
     ErpDemoAccount('admin.demo@sdtnx.com', 'ADM1001', 'Admin@123',
         'Demo System Admin', 'admin'),
-    ErpDemoAccount('faculty.demo@sdtnx.com', 'FAC2001', 'Faculty@123',
-        'Dr. Demo Faculty', 'faculty'),
   ];
 
   Future<ErpUser> login({

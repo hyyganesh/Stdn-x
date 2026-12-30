@@ -17,8 +17,7 @@ void main() {
 
     expect(find.text('Campus Portal Sign In'), findsOneWidget);
     expect(find.text('STUDENT'), findsOneWidget);
-    expect(find.text('PRINCIPAL'), findsOneWidget);
-    expect(find.text('CHAIRMAN'), findsOneWidget);
+    expect(find.text('FACULTY'), findsOneWidget);
     expect(find.text('Sign In as STUDENT'), findsOneWidget);
   });
 

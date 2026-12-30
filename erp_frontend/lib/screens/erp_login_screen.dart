@@ -101,16 +101,15 @@ class _ErpLoginScreenState extends State<ErpLoginScreen> {
                           ),
                           const SizedBox(height: 20),
                           DropdownButtonFormField<String>(
-                            initialValue: _role,
+                            value: _role,
                             decoration: const InputDecoration(
-                              labelText: 'Management Role',
+                              labelText: 'Executive Role',
                               border: OutlineInputBorder(),
                             ),
                             items: const [
                               DropdownMenuItem(value: 'chairman', child: Text('Chairman')),
                               DropdownMenuItem(value: 'principal', child: Text('Principal')),
                               DropdownMenuItem(value: 'admin', child: Text('College Administrator')),
-                              DropdownMenuItem(value: 'faculty', child: Text('Faculty / HOD')),
                             ],
                             onChanged: (v) {
                               if (v != null) setState(() => _role = v);

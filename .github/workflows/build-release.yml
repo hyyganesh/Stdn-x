@@ -39,37 +39,37 @@ jobs:
           flutter-version: "3.27.1"
           channel: "stable"
 
-      - name: Build & Test App 1 (SDTn-X Student App)
+      - name: Build & Test App 1 (SDTn-X Student & Faculty App)
         working-directory: frontend
         run: |
-          flutter create --platforms=android,web .
+          flutter create --platforms=android,web --org com.sdtnx.campus --project-name sdtnx_app .
           flutter pub get
           flutter test
           flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk ../sdtnx-student-app.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../sdtnx-student-faculty-app.apk
 
-      - name: Build & Test App 2 (SDTn-X Campus ERP)
+      - name: Build & Test App 2 (SDTn-X Principal & Chairman ERP)
         working-directory: erp_frontend
         run: |
-          flutter create --platforms=android,web .
+          flutter create --platforms=android,web --org com.sdtnx.erp --project-name sdtnx_campus_erp .
           flutter pub get
           flutter test
           flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk ../sdtnx-campus-erp.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../sdtnx-principal-chairman-erp.apk
 
       - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
           name: sdtnx-apks
           path: |
-            sdtnx-student-app.apk
-            sdtnx-campus-erp.apk
+            sdtnx-student-faculty-app.apk
+            sdtnx-principal-chairman-erp.apk
 
       - name: Publish GitHub Release on tag
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            sdtnx-student-app.apk
-            sdtnx-campus-erp.apk
+            sdtnx-student-faculty-app.apk
+            sdtnx-principal-chairman-erp.apk
           generate_release_notes: true

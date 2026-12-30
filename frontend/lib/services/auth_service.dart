@@ -47,32 +47,11 @@ class AuthService {
       role: 'student',
     ),
     DemoCredential(
-      email: 'principal.demo@sdtnx.com',
-      collegeId: 'PRI0001',
-      password: 'Principal@123',
-      fullName: 'Dr. Demo Principal',
-      role: 'principal',
-    ),
-    DemoCredential(
-      email: 'chairman.demo@sdtnx.com',
-      collegeId: 'CHR0001',
-      password: 'Chairman@123',
-      fullName: 'Demo Chairman',
-      role: 'chairman',
-    ),
-    DemoCredential(
       email: 'faculty.demo@sdtnx.com',
       collegeId: 'FAC2001',
       password: 'Faculty@123',
       fullName: 'Dr. Demo Faculty',
       role: 'faculty',
-    ),
-    DemoCredential(
-      email: 'admin.demo@sdtnx.com',
-      collegeId: 'ADM1001',
-      password: 'Admin@123',
-      fullName: 'Demo System Admin',
-      role: 'admin',
     ),
   ];
 

@@ -172,17 +172,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                       const SizedBox(height: 18),
                       DropdownButtonFormField<String>(
-                        initialValue: _selectedRole,
+                        value: _selectedRole,
                         decoration: const InputDecoration(
                           labelText: 'Account Role',
                           prefixIcon: Icon(Icons.verified_user_outlined),
                         ),
                         items: const [
-                          DropdownMenuItem(value: 'student', child: Text('Student (Student App)')),
+                          DropdownMenuItem(value: 'student', child: Text('Student')),
                           DropdownMenuItem(value: 'faculty', child: Text('Faculty')),
-                          DropdownMenuItem(value: 'admin', child: Text('Administrator')),
-                          DropdownMenuItem(value: 'principal', child: Text('Principal (Campus ERP)')),
-                          DropdownMenuItem(value: 'chairman', child: Text('Chairman (Campus ERP)')),
                         ],
                         onChanged: (val) {
                           if (val != null) setState(() => _selectedRole = val);
